@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lời chúc gửi cô</title>
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}.container{ background:white; padding:40px; border-radius:20px; text-align:center; width:80%; max-width:600px; box-shadow:0 20px 40px rgba(0,0,0,0.2); animation:fadeIn 1.5s ease; }
+
+h1{ color:#ff4d6d; }
+
+p{ font-size:18px; line-height:1.6; }
+
+button{ margin-top:20px; padding:12px 25px; border:none; border-radius:25px; background:#ff4d6d; color:white; font-size:16px; cursor:pointer; transition:0.3s; }
+
+button:hover{ transform:scale(1.1); background:#ff1f4b; }
+
+.heart{ position:absolute; color:red; font-size:20px; animation:float 6s linear infinite; }
+
+@keyframes float{ from{transform:translateY(100vh) scale(0.5); opacity:1} to{transform:translateY(-10vh) scale(1.5); opacity:0} }
+
+@keyframes fadeIn{ from{opacity:0; transform:translateY(30px)} to{opacity:1; transform:translateY(0)} } </style>
+
+</head>
+<body><div class="container"><h1>💐 Lời chúc gửi tới cô 💐</h1><p>
+Chúng em – những học sinh của thầy Đạt – xin gửi tới cô những lời chúc tốt đẹp nhất.  
+Cảm ơn cô vì luôn ở phía sau ủng hộ thầy, để thầy có thể truyền đạt kiến thức cho chúng em mỗi ngày.  Chúc cô luôn <b>vui vẻ, hạnh phúc, xinh đẹp</b> và có thật nhiều niềm vui trong cuộc sống! ✨
+
+</p><button onclick="showWish()">Nhấp vào đây 💌</button>
+
+<p id="wish"></p></div><script>
+
+function showWish(){
+    document.getElementById("wish").innerHTML = "Chúc cô luôn tràn ngập niềm vui, nhiều sức khỏe và luôn đồng hành hạnh phúc cùng thầy! 🌷";
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+
+</script></body>
+</html>
